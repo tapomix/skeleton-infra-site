@@ -4,10 +4,11 @@ namespace tools\browser;
 
 use Castor\Attribute\AsTask;
 
-use function Castor\open as castor_open;
+use function Castor\capture;
 
 #[AsTask(description: 'Open app in browser', aliases: ['open', 'browser'])]
-function open(): void
+function open(string $browser = DEFAULT_BROWSER): void
 {
-    castor_open('https://' . ($_SERVER['SERVER_NAME'] ?? 'localhost') . ':' . ($_SERVER['HTTPS_PORT'] ?? 443));
+    // launch browser in background and detach from process
+    capture(sprintf('%s %s &', $browser, \escapeshellarg('https://' . $_SERVER['SERVER_NAME'])));
 }
