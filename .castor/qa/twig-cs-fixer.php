@@ -10,6 +10,7 @@ use Symfony\Component\Process\Process;
 use function Castor\fs;
 use function Castor\io;
 use function qa\buildLocalPath;
+use function qa\isSymfonyProject;
 
 #[AsTask(description: 'Run Twig-CS-Fixer', aliases: ['twig-cs'])]
 function analyze(
@@ -19,7 +20,9 @@ function analyze(
     $binary = 'vendor/bin/twig-cs-fixer';
 
     if (!fs()->exists(buildLocalPath($binary))) {
-        io()->warning('Binary twig-cs-fixer not found');
+        if (isSymfonyProject()) {
+            io()->warning('Binary twig-cs-fixer not found');
+        }
 
         return null;
     }

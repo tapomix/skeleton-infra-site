@@ -5,6 +5,7 @@ namespace qa;
 use Castor\Attribute\AsTask;
 use Symfony\Component\Process\Process;
 
+use function Castor\fs;
 use function Castor\io;
 use function Castor\parallel;
 
@@ -59,4 +60,14 @@ function listTools(string $namespace = 'qa', string $method = 'analyze'): array
 function buildLocalPath(string $binary): string
 {
     return __DIR__ . '/../../' . CODE_PATH . $binary;
+}
+
+function isSymfonyProject(): bool
+{
+    return fs()->exists(buildLocalPath('/bin/console'));
+}
+
+function isLaravelProject(): bool
+{
+    return fs()->exists(buildLocalPath('/artisan'));
 }

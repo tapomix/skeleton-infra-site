@@ -20,7 +20,7 @@ function analyze(): ?Process
         return null;
     }
 
-    io()->title('Running PHPStan');
+    io()->title('Running PHPStan (**dry-run**)');
 
     return \docker\exec(SERVICE_PHP, [$binary, 'analyse', '--memory-limit', '256M']);
 }

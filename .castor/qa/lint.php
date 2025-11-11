@@ -8,12 +8,15 @@ use Symfony\Component\Process\Process;
 use function Castor\fs;
 use function Castor\io;
 use function qa\buildLocalPath;
+use function qa\isSymfonyProject;
 
 #[AsTask(description: 'Lint Twig templates', aliases: ['lint'])]
 function analyze(): ?Process
 {
     if (!fs()->exists(buildLocalPath('vendor/symfony/twig-bundle'))) {
-        io()->warning('Twig bundle not found');
+        if (isSymfonyProject()) {
+            io()->warning('Twig bundle not found');
+        }
 
         return null;
     }
