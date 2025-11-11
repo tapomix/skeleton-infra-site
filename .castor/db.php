@@ -4,7 +4,6 @@ namespace db;
 
 use Castor\Attribute\AsTask;
 
-use function Castor\context;
 use function Castor\fs;
 use function Castor\io;
 
@@ -16,7 +15,7 @@ function database(): void
 {
     io()->title('Connecting into PosgreSQL database');
 
-    \docker\exec(SERVICE_DB, ['psql', '-U', $_SERVER['DB_USER'] ?? DEFAULT_DB_USER, $_SERVER['DB_NAME'] ?? DEFAULT_DB_NAME], context: context()->toInteractive());
+    \docker\exec(SERVICE_DB, ['psql', '-U', $_SERVER['DB_USER'] ?? DEFAULT_DB_USER, $_SERVER['DB_NAME'] ?? DEFAULT_DB_NAME]);
 }
 
 #[AsTask(description: 'Backup database')]

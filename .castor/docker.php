@@ -49,7 +49,7 @@ function logs(): void
 #[AsTask(description: 'Open terminal in container', aliases: ['sh'])]
 function shell(string $service): void
 {
-    \docker\exec($service, ['bash'], context()->withTty(true));
+    \docker\exec($service, ['bash']);
 }
 
 /** @return string[] */

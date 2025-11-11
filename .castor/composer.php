@@ -13,7 +13,7 @@ function exec(
     #[AsRawTokens]
     array $args = [],
 ): void {
-    \docker\exec(SERVICE_PHP, \array_merge(['composer'], $args), context('interactive'));
+    \docker\exec(SERVICE_PHP, \array_merge(['composer'], $args));
 }
 
 /** @param string[] $args */
