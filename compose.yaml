@@ -7,26 +7,34 @@ services:
       dockerfile: .docker/php/Dockerfile
       target: fkphp_${APP_ENV}
       args:
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
-        PHP_VERSION: ${PHP_VERSION:-8.3}
-    user: ${UID:-1000}:${GID:-1000}
+        UID: ${UID}
+        GID: ${GID}
+        NODE_VERSION: ${NODE_VERSION}
+        PHP_VERSION: ${PHP_VERSION}
+    user: ${UID}:${GID}
     environment:
-      TZ: ${TZ:-Etc/UTC}
+      SERVER_NAME: :80 # disable https for traefik > container
+      TZ: ${TZ}
     networks:
       - app-net
       - puppeteer-net
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${CONTAINER_NAME}-https.rule=Host(`${SERVER_NAME}`)"
+      - "traefik.http.routers.${CONTAINER_NAME}-https.entrypoints=websecure"
+      - "traefik.http.services.${CONTAINER_NAME}.loadbalancer.server.port=80"
 
   db:
-    image: library/postgres:${DB_VERSION:-17}-alpine
+    image: library/postgres:${DB_VERSION}-alpine
     container_name: ${CONTAINER_NAME}-db
     environment:
-      TZ: ${TZ:-Etc/UTC}
-      PGTZ: ${TZ:-Etc/UTC}
-      POSTGRES_DB: "${DB_NAME:-app}"
-      POSTGRES_USER: "${DB_USER:-pg}"
-      POSTGRES_PASSWORD: "${DB_PASS:-ChangeMe!}"
-      PGDATA: /var/lib/postgresql/${DB_VERSION:-17}/docker # force versionned path for all versions (since 18)
+      TZ: ${TZ}
+      PGTZ: ${TZ}
+      POSTGRES_DB: "${DB_NAME}"
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASS}"
+      PGDATA: /var/lib/postgresql/${DB_VERSION}/docker # force versionned path for all versions (since 18)
     volumes:
       - .docker/db/data:/var/lib/postgresql:rw
       - .docker/db/sql:/sql:rw # need to be writable to store backups
@@ -34,7 +42,10 @@ services:
       - app-net
 
 networks:
-  app-net:
+  app-net: # specific network name for this app
     name: ${CONTAINER_NAME}-net
   puppeteer-net:
     external: true
+  traefik-net: # local or vps traefik network
+    external: true
+    name: ${TRAEFIK_NET}-net
