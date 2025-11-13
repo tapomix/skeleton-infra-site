@@ -1,6 +1,7 @@
 # Multi stages Dockerfile
 
-ARG PHP_VERSION=8.3
+ARG NODE_VERSION=24
+ARG PHP_VERSION=8.4
 
 ### BASE ###
 
