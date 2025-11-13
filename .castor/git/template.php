@@ -9,7 +9,7 @@ use function Castor\io;
 use function Castor\run;
 
 define('TEMPLATE_REMOTE_NAME', 'template');
-define('TEMPLATE_URL_GITHUB', 'https://github.com/tapomix/template-php-site');
+define('TEMPLATE_URL_GITHUB', 'https://github.com/tapomix/skeleton-infra-site');
 
 #[AsTask(description: 'Add remote for the template', aliases: ['template:add'])]
 function add(string $remote = TEMPLATE_REMOTE_NAME): void
