@@ -2,6 +2,7 @@
 services:
   php:
     container_name: ${CONTAINER_NAME}-php
+    image: ${CONTAINER_NAME}-php:${APP_ENV}
     build:
       context: .
       dockerfile: .docker/php/Dockerfile
